@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rezerve"
+version = "0.1.0"
+description = "Turkish/English natural-language reservation agent for Claude, with an offline fallback engine."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Arda Ege İsker" }]
+keywords = ["claude", "anthropic", "tool-use", "reservation", "turkish", "nlp", "agent"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Turkish",
+    "Natural Language :: English",
+]
+dependencies = []
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.40"]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/ardaisker/rezerve"
+
+[tool.setuptools.packages.find]
+include = ["rezerve*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
